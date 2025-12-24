@@ -1,0 +1,207 @@
+.container-Consul {
+    width: 100%;
+    height: 100%;
+    background-color: #111111c4;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    overflow-y: auto;   
+}
+
+.card-Consul {
+    width: 65%;
+    max-width: 900px;
+    background-color: #f5ffe0;
+    border-radius: 20px;
+    padding: 4vh 4vw;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+}
+
+.logo-Consul {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.logo-Consul img {
+    height: 56px;
+    max-height: 8vh;
+    object-fit: contain;
+}
+
+.form-Consul {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+}
+
+.form-container-Consul {
+    width: 100%;
+    display: flex;
+    gap: 3vw;
+}
+
+.left-container-Consul,
+.right-container-Consul {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+}
+
+.field-Func {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-Consul label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0c8f7c;
+}
+
+.field-Consul input,
+.field-Consul select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 2px solid #0c8f7c;
+    outline: none;
+    font-size: 14px;
+    background-color: #fff;
+    box-shadow: 5px 3px 5px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.field-Consul textarea{
+    width: 100%;
+    resize: none;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 2px solid #0c8f7c;
+    outline: none;
+    font-size: 14px;
+    background-color: #fff;
+    box-shadow: 5px 3px 5px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.actions-Consul {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+}
+
+.btn-Consul {
+    min-width: 140px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid #0c8f7c;
+    box-shadow: 5px 3px 5px rgba(0, 0, 0, 0.3);
+}
+
+.cancel-Consul {
+    background-color: #00312a;
+    color: #fff;
+}
+
+.cancel-Func:hover {
+    opacity: 0.85;
+}
+
+.save-Consul {
+    background-color: #0c8f7c;
+    color: #fff;
+}
+
+.save-Func:hover {
+    opacity: 0.85;
+}
+
+
+@media (max-width: 1024px) {
+    .card-Consul {
+        width: 80%;
+        padding: 4vh 5vw;
+    }
+}
+
+@media (max-width: 768px) {
+    .card-Consul {
+        width: 90%;
+    }
+
+    .form-container-Consul {
+        gap: 4vh;
+    }
+
+    .actions-Consul {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container-Consul {
+        padding: 3vh 0;
+    }
+
+    .logo-Consul img{
+        margin-top: 5vh;
+    }
+
+    .card-Consul {
+        width: 95%;
+        padding: 4vh 5vw;
+        gap: 3vh;
+    }
+
+    .form-container-Consul {
+        flex-direction: column;
+        gap: 4vh;
+    }
+
+    .actions-Consul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .btn-Consul {
+        width: 100%;
+    }
+}
+
+@media (max-width: 390px) {
+    .container-Consul {
+        padding: 20vh 0;
+    }
+
+    .logo-Consul img {
+        margin-bottom: 5vh;
+    }
+
+    .field-Consul label {
+        font-size: 13px;
+    }
+
+    .field-Consul input,
+    .field-Consul select {
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+    .btn-Consul {
+        font-size: 13px;
+    }
+}

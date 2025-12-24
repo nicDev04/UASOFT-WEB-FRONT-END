@@ -1,0 +1,141 @@
+.menu-lateral {
+  width: 18%;
+  height: 100vh;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2vw;
+  box-sizing: border-box;
+  border-right: 1px solid #dddd;
+}
+
+.open-menu-button {
+  display: none;
+}
+
+.menu-lateral .logo-imagem {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.menu-lateral .logo-imagem img {
+  width: 10rem;
+}
+
+nav > ul {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 0.8vw;
+  list-style: none;
+}
+
+nav > ul > li > button {
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  padding: 0.6vw;
+  width: 100%;
+  font-size: 0.9vw;
+
+  cursor: pointer;
+  border-radius: 0.8rem;
+  color: #0b8f7a;
+  border: none;
+
+  transition: 0.2s;
+
+  &:hover {
+    background: #0b8f7a;
+    color: white;
+    font-weight: 800;
+  }
+
+  &:active {
+    background: #097160;
+  }
+}
+
+.navegacao button.active {
+    background-color: #0b8f7a; 
+    color: white;
+    font-weight: bold;
+    border-radius: 0.8rem;
+}
+
+.header-menu {
+  display: none;
+}
+
+.close-menu-button {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .header-menu {
+    display: none;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #c8e78b;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+
+  .open-menu-button {
+    display: flex;
+  }
+
+  .open-menu-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .menu-lateral {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100vh;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-out;
+    padding: 20px;
+  }
+
+  .menu-lateral.active {
+    display: flex !important;
+    transform: translateX(0);
+  }
+
+  .close-menu-button {
+    display: block;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .menu-lateral > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  nav > ul > li > button {
+    padding: 15px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+  }
+
+  .menu-lateral .logo-imagem {
+    justify-content: flex-start;
+  }
+}

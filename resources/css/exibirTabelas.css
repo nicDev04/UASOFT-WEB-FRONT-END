@@ -1,0 +1,207 @@
+.content-allTable {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-allTable {
+  width: 80%;
+  height: 70%;
+  background-color: #ffffff;
+  border-radius: 2vh;
+  padding: 4vh 4vw;
+  display: flex;
+  flex-direction: column;
+  gap: 4vh;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-allTable h1 {
+  font-size: 3.5vh;
+  font-weight: 600;
+  color: #0b8f7a;
+}
+
+.table-container-allTable {
+  height: 100%;
+  padding: 0 1vw;
+  overflow: hidden;
+  border-radius: 1vh;
+  border: 1px solid #d5d8d8;
+  box-shadow: 5px 3px 5px 0px rgba(0, 0, 0, 0.2);
+}
+
+.table-allTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-allTable thead{
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.table-allTable  thead th{
+  color: #0b8f7a;
+  border-bottom: 1px solid #ebebeb;
+  height: 5vh;
+  font-size: 2.1vh;
+  text-align: center;
+}
+
+.table-allTable  tbody td {
+  text-align: center;
+  font-size: 2vh;
+  padding: 1vh;
+}
+
+.span-allTable {
+  width: 3vh;
+  height: 3vh;
+  background-color: #ffffff;
+  color: #0b8f7a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.btn-add-allTable {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 1vh;
+  padding: 1.2vh 2.5vh;
+  background-color: #0b8f7a;
+  color: #ffffff;
+  border: none;
+  border-radius: 2vh;
+  font-size: 1.8vh;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+
+@media (max-width: 1024px) {
+  .card-allTable {
+    width: 80%;
+    height: 75%;
+    padding: 3vh 3vw;
+    gap: 3vh;
+  }
+
+  .card-allTable h1 {
+    font-size: 3vh;
+  }
+
+  .table-container-allTable {
+    height: 40vh;
+  }
+
+  .table-allTable thead th {
+    font-size: 1.8vh;
+    overflow-x: auto;
+  }
+
+  .table-allTable tbody td {
+    font-size: 1.7vh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .content-allTable {
+    align-items: flex-start;
+  }
+
+  .card-allTable {
+    width: 85%;
+    height: auto;
+    padding: 3vh 3vw;
+    gap: 3vh;
+  }
+
+  .table-container-allTable {
+    height: 40vh;
+  }
+
+  .btn-add-allTable {
+    font-size: 1.7vh;
+    padding: 1vh 2vh;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .card-allTable {
+    width: 80%;
+    height: auto;
+    padding: 2.5vh 2vh;
+    gap: 2.5vh;
+    border-radius: 1.5vh;
+  }
+
+  .card-allTable h1 {
+    font-size: 2.6vh;
+    text-align: start;
+  }
+
+  .table-container-allTable {
+    width: 95%;
+    max-height: 40vh;
+    overflow-x: auto;
+    overflow-y: auto;
+    padding: 1vh;
+  }
+
+  .table-allTable thead th,
+  .table-allTable tbody td {
+    font-size: 1.8vh;
+    padding: 1vh;
+    white-space: nowrap;
+  }
+
+  .btn-add-allTable {
+    width: 100%;
+    justify-content: center;
+    font-size: 1.7vh;
+    padding: 1.2vh;
+  }
+}
+
+@media (max-width: 390px) {
+  .card-allTable {
+    padding: 2vh 1.5vh;
+    gap: 2vh;
+  }
+
+  .card-allTable h1 {
+    font-size: 2.4vh;
+  }
+
+  .table-container-allTable {
+    height: 40vh;
+    padding: 0.8vh;
+  }
+
+  .table-allTable thead th,
+  .table-allTable tbody td {
+    font-size: 1.7vh;
+    padding: 0.8vh .5vw;
+  }
+
+  .btn-add-allTable {
+    font-size: 1.6vh;
+    padding: 1vh;
+  }
+
+  .span-allTable {
+    width: 2.6vh;
+    height: 2.6vh;
+    font-size: 1.6vh;
+  }
+}

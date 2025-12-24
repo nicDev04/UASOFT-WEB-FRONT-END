@@ -1,0 +1,208 @@
+
+.container-Prod {
+    width: 100%;
+    height: 100%;
+    background-color: #111111c4;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    overflow-y: auto;   
+}
+
+.card-Prod {
+    width: 65%;
+    max-width: 900px;
+    background-color: #f5ffe0;
+    border-radius: 20px;
+    padding: 4vh 4vw;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+}
+
+.logo-Prod {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.logo-Prod img {
+    height: 56px;
+    max-height: 8vh;
+    object-fit: contain;
+}
+
+.form-Prod {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+}
+
+.form-container-Prod {
+    width: 100%;
+    display: flex;
+    gap: 3vw;
+}
+
+.left-container-Prod,
+.right-container-Prod {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+}
+
+.field-Func {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-Prod label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0c8f7c;
+}
+
+.field-Prod input,
+.field-Prod select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 2px solid #0c8f7c;
+    outline: none;
+    font-size: 14px;
+    background-color: #fff;
+    box-shadow: 5px 3px 5px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.field-Prod textarea{
+    width: 100%;
+    resize: none;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 2px solid #0c8f7c;
+    outline: none;
+    font-size: 14px;
+    background-color: #fff;
+    box-shadow: 5px 3px 5px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.actions-Prod {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+}
+
+.btn-Prod {
+    min-width: 140px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid #0c8f7c;
+    box-shadow: 5px 3px 5px rgba(0, 0, 0, 0.3);
+}
+
+.cancel-Prod {
+    background-color: #00312a;
+    color: #fff;
+}
+
+.cancel-Func:hover {
+    opacity: 0.85;
+}
+
+.save-Prod {
+    background-color: #0c8f7c;
+    color: #fff;
+}
+
+.save-Func:hover {
+    opacity: 0.85;
+}
+
+
+@media (max-width: 1024px) {
+    .card-Prod {
+        width: 80%;
+        padding: 4vh 5vw;
+    }
+}
+
+@media (max-width: 768px) {
+    .card-Prod {
+        width: 90%;
+    }
+
+    .form-container-Prod {
+        gap: 4vh;
+    }
+
+    .actions-Prod {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container-Prod {
+        padding: 3vh 0;
+    }
+
+    .logo-Prod img{
+        margin-top: 5vh;
+    }
+
+    .card-Prod {
+        width: 95%;
+        padding: 4vh 5vw;
+        gap: 3vh;
+    }
+
+    .form-container-Prod {
+        flex-direction: column;
+        gap: 4vh;
+    }
+
+    .actions-Prod {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .btn-Prod {
+        width: 100%;
+    }
+}
+
+@media (max-width: 390px) {
+    .container-Prod {
+        padding: 20vh 0;
+    }
+
+    .logo-Prod img {
+        margin-bottom: 5vh;
+    }
+
+    .field-Prod label {
+        font-size: 13px;
+    }
+
+    .field-Prod input,
+    .field-Prod select {
+        min-height: 44px;
+        font-size: 13px;
+    }
+
+    .btn-Prod {
+        font-size: 13px;
+    }
+}

@@ -1,0 +1,159 @@
+.container-Func {
+    width: 100%;
+    min-height: 100vh;
+    background-color: #111111c4;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    padding: 40px 15px;    
+    box-sizing: border-box;
+    overflow-y: auto;       
+}
+
+.card-Func {
+    width: 100%;
+    max-width: 900px;
+    background-color: #f5ffe0;
+    border-radius: 20px;
+    padding: 2rem; 
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 0 auto;
+}
+
+.logo-Func {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.logo-Func img {
+    height: 4rem;
+    object-fit: contain;
+}
+
+.form-Func {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-container-Func {
+    width: 100%;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.left-container-Func,
+.right-container-Func {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.field-Func {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-Func label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0c8f7c;
+}
+
+.field-Func input,
+.field-Func select {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 2px solid #0c8f7c;
+    outline: none;
+    font-size: 14px;
+    background-color: #fff;
+    box-shadow: 5px 3px 5px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.actions-Func {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+}
+
+.btn-Func {
+    min-width: 140px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid #0c8f7c;
+    box-shadow: 5px 3px 5px rgba(0, 0, 0, 0.3);
+}
+
+.cancel-Func {
+    background-color: #00312a;
+    color: #fff;
+}
+
+.cancel-Func:hover {
+    opacity: 0.85;
+}
+
+.save-Func {
+    background-color: #0c8f7c;
+    color: #fff;
+}
+
+.save-Func:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+    .form-container-Func {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .card-Func {
+        width: 100%;
+        padding: 1.5rem;
+    }
+
+    .actions-Func {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .container-Func {
+        padding: 20px 10px;
+    }
+
+    .card-Func {
+        padding: 1.2rem;
+        gap: 1.2rem;
+    }
+
+    .actions-Func {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .btn-Func {
+        width: 100%;
+    }
+
+    .logo-Func img {
+        height: 3rem;
+    }
+}

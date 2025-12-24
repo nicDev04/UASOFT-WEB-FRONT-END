@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="resources/css/global.css">
+    <link rel="stylesheet" href="resources/css/sidebar.css">
+    <link rel="stylesheet" href="resources/css/login.css">
+    <link rel="stylesheet" href="resources/css/exibirTabelas.css">
+    <link rel="stylesheet" href="resources/css/cadastrarConsulta.css">
+    <link rel="stylesheet" href="resources/css/cadastrarVenda.css">
+    <link rel="stylesheet" href="resources/css/cadastrarEditarPet.css">
+    <link rel="stylesheet" href="resources/css/cadastrarEditarFunc.css">
+    <link rel="stylesheet" href="resources/css/cadastrarEditarProd.css">
+    <link rel="stylesheet" href="resources/css/cadastrarEditarTutor.css">
+    <title>UASOFT</title>
+</head>
+
+<body>
+    <main>
+        <div class="header-menu">
+            <button class="open-menu-button">
+                <img src="resources/assets/icones/menu-branco-icone.svg" alt="menu-icon">
+            </button>
+        </div>
+
+        <aside class="menu-lateral" style="display: none;">
+            <div>
+                <div class="logo-imagem">
+                    <img src="resources/assets/imagens/logo.png" alt="">
+                </div>
+                <button class="close-menu-button">
+                    <img src="resources/assets/icones/menu-icone.svg" alt="menu-icon">
+                </button>
+            </div>
+
+            <nav class="navegacao">
+                <ul>
+                    <li>
+                        <button onclick="trocarTela('vendas')">
+                            Vendas
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="trocarTela('consultas')">
+                            Consultas
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="trocarTela('clientes')">
+                            Clientes
+                        </button>
+                    </li>
+                    <li>
+                        <button onclick="trocarTela('pets')">
+                            Pets
+                        </button>
+                    </li>
+                    <li ">
+                        <button onclick=" trocarTela('produtos')">
+                        Produtos
+                        </button>
+                    </li>
+                    <li>
+                        <button id="button-administrador" onclick="trocarTela('funcionarios')">
+                            Funcionário
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+            <nav>
+                <ul>
+
+                    <li>
+                        <button onclick="logoutTeste()">
+                            Sair
+                        </button>
+
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="conteudo-container">
+            <div class="tela tela-login">
+                <section class="container-log">
+                    <header class="logo-log">
+                        <img src="resources/assets/imagens/logo.png" alt="">
+                    </header>
+
+                    <section class="login-card">
+                        <h2>Seja bem vindo!</h2>
+
+                        <form class="form-log">
+                            <div class="input-group">
+                                <label class="label-log">Nome de Usuário</label>
+                                <input type="text" id="usuario" placeholder="Usuário" class="input-log">
+                            </div>
+
+                            <div class="input-group">
+                                <label class="label-log">Senha</label>
+                                <input type="password" id="senha" placeholder="Sua senha" class="input-log">
+                            </div>
+
+                            <button class="btn-log" onclick="loginTeste(event)">entrar</button>
+                        </form>
+                    </section>
+
+                </section>
+            </div>
+
+            <div class="tela tela-vendas" style="display: none">
+                <section class="content-allTable">
+                    <div class="card-allTable">
+                        <h1>Vendas</h1>
+
+                        <div class="table-container-allTable">
+                            <table class="table-allTable">
+                                <thead>
+                                    <tr>
+                                        <th>Nome do Tutor</th>
+                                        <th>Produto</th>
+                                        <th>Quantidade</th>
+                                        <th>Valor</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>João</td>
+                                        <td>123.456.789-00</td>
+                                        <td>(11) 99999-9999</td>
+                                        <td>Ativo</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <button onclick="abrirModal('venda')" class="btn-add-allTable">
+                            <span class="span-allTable">+</span>
+                            Adicionar
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <div class="tela tela-consultas" style="display: none">
+                <section class="content-allTable">
+                    <div class="card-allTable">
+                        <h1>Consultas</h1>
+
+                        <div class="table-container-allTable">
+                            <table class="table-allTable">
+                                <thead>
+                                    <tr>
+                                        <th>Nome do Tutor</th>
+                                        <th>Nome do Pet</th>
+                                        <th>Veterinário</th>
+                                        <th>Valor da Consulta</th>
+                                        <th>Valor da Medicamentos</th>
+                                        <th>Observações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>João</td>
+                                        <td>123.456.789-00</td>
+                                        <td>(11) 99999-9999</td>
+                                        <td>Ativo</td>
+                                        <td>Ativo</td>
+                                        <td>Ativo</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <button onclick="abrirModal('consulta')" class="btn-add-allTable">
+                            <span class="span-allTable">+</span>
+                            Adicionar
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <div class="tela tela-clientes" style="display: none">
+                <section class="content-allTable">
+                    <div class="card-allTable">
+                        <h1>Clientes</h1>
+
+                        <div class="table-container-allTable">
+                            <table class="table-allTable">
+                                <thead>
+                                    <tr>
+                                        <th>Nome do Tutor</th>
+                                        <th>CPF</th>
+                                        <th>Sexo</th>
+                                        <th>Valor da consulta</th>
+                                        <th>Endereço</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>João</td>
+                                        <td>123.456.789-00</td>
+                                        <td>(11) 99999-9999</td>
+                                        <td>Ativo</td>
+                                        <td>Ativo</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <button onclick="abrirModal('tutor')" class="btn-add-allTable">
+                            <span class="span-allTable">+</span>
+                            Adicionar
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <div class="tela tela-pets" style="display: none">
+                <section class="content-allTable">
+                    <div class="card-allTable">
+                        <h1>Pets</h1>
+
+                        <div class="table-container-allTable">
+                            <table class="table-allTable">
+                                <thead>
+                                    <tr>
+                                        <th>Nome do Pet</th>
+                                        <th>Nome do Tutor</th>
+                                        <th>Sexo</th>
+                                        <th>Espécie</th>
+                                        <th>Raça</th>
+                                        <th>Data de Nascimento</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>João</td>
+                                        <td>123.456.789-00</td>
+                                        <td>(11) 99999-9999</td>
+                                        <td>Ativo</td>
+                                        <td>Ativo</td>
+                                        <td>Ativo</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <button onclick="abrirModal('pet')" class="btn-add-allTable">
+                            <span class="span-allTable">+</span>
+                            Adicionar
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <div class="tela tela-produtos" style="display: none">
+                <section class="content-allTable">
+                    <div class="card-allTable">
+                        <h1>Produtos</h1>
+
+                        <div class="table-container-allTable">
+                            <table class="table-allTable">
+                                <thead>
+                                    <tr>
+                                        <th>Nome do Produto</th>
+                                        <th>Unidade de Venda</th>
+                                        <th>Marca</th>
+                                        <th>Valor</th>
+                                        <th>Grupo</th>
+                                        <th>Descrição</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>João</td>
+                                        <td>123.456.789-00</td>
+                                        <td>(11) 99999-9999</td>
+                                        <td>Ativo</td>
+                                        <td>Ativo</td>
+                                        <td>Ativo</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <button onclick="abrirModal('produto')" class="btn-add-allTable">
+                            <span class="span-allTable">+</span>
+                            Adicionar
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <div class="tela tela-funcionarios" style="display: none">
+                <section class="content-allTable">
+                    <div class="card-allTable">
+                        <h1>Funcionário</h1>
+
+                        <div class="table-container-allTable">
+                            <table class="table-allTable">
+                                <thead>
+                                    <tr>
+                                        <th>Nome do Funcionario</th>
+                                        <th>CPF</th>
+                                        <th>Sexo</th>
+                                        <th>Telefone</th>
+                                        <th>Endereço</th>
+                                        <th>Cargo</th>
+                                        <th>Login</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>João</td>
+                                        <td>123.456.789-00</td>
+                                        <td>(11) 99999-9999</td>
+                                        <td>Ativo</td>
+                                        <td>Ativo</td>
+                                        <td>Ativo</td>
+                                        <td>Ativo</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <button onclick="abrirModal('func')" class="btn-add-allTable">
+                            <span class="span-allTable">+</span>
+                            Adicionar
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="modal-container-cadastrarC" style="display:none;">
+                <section class="container-CE">
+                    <section class="card">
+                        <div class="logo">
+                            <img src="./resources/assets/imagens/logo.png" alt="">
+                        </div>
+                        <form class="form-CE">
+                            <div class="form-container">
+                                <div class="left-container">
+                                    <div class="field">
+                                        <label for="tutor">Nome do Tutor</label>
+                                        <select id="tutor">
+                                            <option value="">nome tutor</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="produto">Produto</label>
+                                        <select id="produto">
+                                            <option value="">Produto</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="right-container">
+
+                                    <div class="field">
+                                        <label for="quantidade">Quantidade</label>
+                                        <input type="number" id="quantidade" placeholder="Quantidade de produto">
+                                    </div>
+
+                                    <div class="field">
+                                        <label for="valor">Valor</label>
+                                        <input type="text" id="valor" placeholder="Valor">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="actions">
+                                <button onclick="fecharModal()" type="button" class="btn-CE cancel">Cancelar</button>
+                                <button type="submit" class="btn-CE save">Cadastrar</button>
+                            </div>
+                        </form>
+
+                    </section>
+                </section>
+        </div>
+
+        <div class="modal-container-cadastrarP" style="display:none;">
+            <section class="container-Pet">
+                <section class="card-Pet">
+                    <div class="logo-Pet">
+                        <img src="./resources/assets/imagens/logo.png" alt="">
+                    </div>
+                    <form class="form-Pet">
+
+                        <div class="form-container-Pet">
+
+                            <div class="left-container-Pet">
+
+                                <div class="field-Pet">
+                                    <label for="nomePet">Nome do Pet</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Pet">
+                                    <label for="tutor">Nome do Tutor</label>
+                                    <select id="tutor">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Pet">
+                                    <label for="sexo">Sexo</label>
+                                    <select id="sexo">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="right-container-Pet">
+
+                                <div class="field-Pet">
+                                    <label for="especie">Espécie</label>
+                                    <select id="especie">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Pet">
+                                    <label for="raca">Raça</label>
+                                    <select id="raca">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Pet">
+                                    <label for="dataNasc">Data de Nascimento</label>
+                                    <input type="text" id="dataNssc">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="actions-Pet">
+                            <button onclick="fecharModal()" type="button" class="btn-Pet cancel-Pet">Cancelar</button>
+                            <button type="submit" class="btn-Pet save-Pet">Cadastrar</button>
+                        </div>
+                    </form>
+
+                </section>
+            </section>
+        </div>
+
+        <div class="modal-container-editarP" style="display:none;">
+            <section class="container-Pet">
+                <section class="card-Pet">
+                    <div class="logo-Pet">
+                        <img src="./resources/assets/imagens/logo.png" alt="">
+                    </div>
+                    <form class="form-Pet">
+
+                        <div class="form-container-Pet">
+
+                            <div class="left-container-Pet">
+
+                                <div class="field-Pet">
+                                    <label for="nomePet">Nome do Pet</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Pet">
+                                    <label for="tutor">Nome do Tutor</label>
+                                    <select id="tutor">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Pet">
+                                    <label for="sexo">Sexo</label>
+                                    <select id="sexo">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="right-container-Pet">
+
+                                <div class="field-Pet">
+                                    <label for="especie">Espécie</label>
+                                    <select id="especie">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Pet">
+                                    <label for="raca">Raça</label>
+                                    <select id="raca">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Pet">
+                                    <label for="dataNasc">Data de Nascimento</label>
+                                    <input type="text" id="dataNssc">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="actions-Pet">
+                            <button onclick="fecharModal()" type="button" class="btn-Pet cancel-Pet">Cancelar</button>
+                            <button type="submit" class="btn-Pet save-Pet">Salvar</button>
+                        </div>
+                    </form>
+
+                </section>
+            </section>
+        </div>
+
+        <div class="modal-container-cadastarF" style="display: none;">
+            <section class="container-Func">
+                <section class="card-Func">
+                    <div class="logo-Func">
+                        <img src="resources/assets/imagens/logo.png" alt="">
+                    </div>
+                    <form class="form-Func">
+
+                        <div class="form-container-Func">
+
+                            <div class="left-container-Func">
+
+                                <div class="field-Func">
+                                    <label for="nomePet">Nome do Funcionário</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Func">
+                                    <label>CPF</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Func">
+                                    <label for="sexo">Sexo</label>
+                                    <select id="sexo">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Func">
+                                    <label>Telefone</label>
+                                    <input type="text">
+                                </div>
+
+                            </div>
+
+                            <div class="right-container-Func">
+
+                                <div class="field-Func">
+                                    <label>Endereço</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Func">
+                                    <label for="cargo">Cargo</label>
+                                    <select id="cargo">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Func">
+                                    <label>Login</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Func">
+                                    <label>Senha</label>
+                                    <input type="text">
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="actions-Func">
+                            <button onclick="fecharModal()" type="button" class="btn-Func cancel-Func">Cancelar</button>
+                            <button type="submit" class="btn-Func save-Func">Cadastrar</button>
+                        </div>
+                    </form>
+
+                </section>
+            </section>
+        </div>
+
+        <div class="modal-container-editarF" style="display: none;">
+            <section class="container-Func">
+                <section class="card-Func">
+                    <div class="logo-Func">
+                        <img src="resources/assets/imagens/logo.png" alt="">
+                    </div>
+                    <form class="form-Func">
+
+                        <div class="form-container-Func">
+
+                            <div class="left-container-Func">
+
+                                <div class="field-Func">
+                                    <label for="nomePet">Nome do Funcionário</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Func">
+                                    <label>CPF</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Func">
+                                    <label for="sexo">Sexo</label>
+                                    <select id="sexo">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Func">
+                                    <label>Telefone</label>
+                                    <input type="text">
+                                </div>
+
+                            </div>
+
+                            <div class="right-container-Func">
+
+                                <div class="field-Func">
+                                    <label>Endereço</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Func">
+                                    <label for="cargo">Cargo</label>
+                                    <select id="cargo">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Func">
+                                    <label>Login</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Func">
+                                    <label>Senha</label>
+                                    <input type="text">
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="actions-Func">
+                            <button onclick="fecharModal()" type="button" class="btn-Func cancel-Func">Cancelar</button>
+                            <button type="submit" class="btn-Func save-Func">Salvar</button>
+                        </div>
+                    </form>
+
+                </section>
+            </section>
+        </div>
+
+        <div class="modal-container-cadastrar-Consulta" style="display: none;">
+            <section class="container-Consul">
+                <section class="card-Consul">
+                    <div class="logo-Consul">
+                        <img src="resources/assets/imagens/logo.png" alt="">
+                    </div>
+                    <form class="form-Consul">
+
+                        <div class="form-container-Consul">
+
+                            <div class="left-container-Consul">
+
+                                <div class="field-Consul">
+                                    <label for="tutor">Nome do Tutor</label>
+                                    <select id="tutor">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Consul">
+                                    <label for="pet">Nome do Pet</label>
+                                    <select id="pet">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Consul">
+                                    <label for="vet">Veterinario</label>
+                                    <select id="vet">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="right-container-Consul">
+
+                                <div class="field-Consul">
+                                    <label>Valor da Consulta</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Consul">
+                                    <label>Valor do Medicamento</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Consul">
+                                    <label>Descrição</label>
+                                    <textarea id="desc" rows="8"></textarea>
+                                </div>
+
+
+
+                            </div>
+                        </div>
+
+                        <div class="actions-Consul">
+                            <button onclick="fecharModal()" type="button" class="btn-Consul cancel-Consul">Cancelar</button>
+                            <button type="submit" class="btn-Consul save-Consul">Cadastrar</button>
+                        </div>
+                    </form>
+
+                </section>
+            </section>
+        </div>
+
+        <div class="modal-container-cadastrarProd" style="display: none;">
+            <section class="container-Prod">
+                <section class="card-Prod">
+                    <div class="logo-Prod">
+                        <img src="resources/assets/imagens/logo.png" alt="">
+                    </div>
+                    <form class="form-Prod">
+
+                        <div class="form-container-Prod">
+
+                            <div class="left-container-Prod">
+
+                                <div class="field-Prod">
+                                    <label>Nome do Produto</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Prod">
+                                    <label for="venda">Unidade de Venda</label>
+                                    <select id="venda-unidade">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Prod">
+                                    <label for="marca">Marca</label>
+                                    <select id="marca-venda">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="right-container-Prod">
+
+                                <div class="field-Prod">
+                                    <label for="valor">Valor</label>
+                                    <select id="valor">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Prod">
+                                    <label>Grupo</label>
+                                    <select id="grupo-venda">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Prod">
+                                    <label>Descrição</label>
+                                    <textarea id="desc" rows="6"></textarea>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="actions-Prod">
+                            <button onclick="fecharModal()" type="button" class="btn-Prod cancel-Prod">Cancelar</button>
+                            <button type="submit" class="btn-Prod save-Prod">Cadastrar</button>
+                        </div>
+                    </form>
+
+                </section>
+            </section>
+        </div>
+
+        <div class="modal-container-editarProd" style="display: none;">
+            <section class="container-Prod">
+                <section class="card-Prod">
+                    <div class="logo-Prod">
+                        <img src="resources/assets/imagens/logo.png" alt="">
+                    </div>
+                    <form class="form-Prod">
+
+                        <div class="form-container-Prod">
+
+                            <div class="left-container-Prod">
+
+                                <div class="field-Prod">
+                                    <label>Nome do Produto</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Prod">
+                                    <label for="venda">Unidade de Venda</label>
+                                    <select id="venda-unidade">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Prod">
+                                    <label for="marca">Marca</label>
+                                    <select id="marca-venda">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="right-container-Prod">
+
+                                <div class="field-Prod">
+                                    <label for="valor">Valor</label>
+                                    <select id="valor">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Prod">
+                                    <label>Grupo</label>
+                                    <select id="grupo-venda">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="field-Prod">
+                                    <label>Descrição</label>
+                                    <textarea id="desc" rows="6"></textarea>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="actions-Prod">
+                            <button onclick="fecharModal()" type="button" class="btn-Prod cancel-Prod">Cancelar</button>
+                            <button type="submit" class="btn-Prod save-Prod">Salvar</button>
+                        </div>
+                    </form>
+
+                </section>
+            </section>
+        </div>
+
+        <div class="modal-container-cadastrarTutor" style="display: none;">
+            <section class="container-Tutor">
+                <section class="card-Tutor">
+                    <div class="logo-Tutor">
+                        <img src="resources/assets/imagens/logo.png" alt="">
+                    </div>
+                    <form class="form-Tutor">
+
+                        <div class="form-container-Tutor">
+
+                            <div class="left-container-Tutor">
+
+                                <div class="field-Tutor">
+                                    <label>Nome do Tutor</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Tutor">
+                                    <label>CPF</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Tutor">
+                                    <label for="sexo">Sexo</label>
+                                    <select id="sexo">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="right-container-Tutor">
+
+                                <div class="field-Tutor">
+                                    <label for="telefone">Telefone</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Tutor">
+                                    <label>Endereço</label>
+                                    <textarea id="adress" rows="7"></textarea>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="actions-Tutor">
+                            <button onclick="fecharModal()" type="button" class="btn-Tutor cancel-Tutor">Cancelar</button>
+                            <button type="submit" class="btn-Tutor save-Tutor">Cadastrar</button>
+                        </div>
+                    </form>
+
+                </section>
+            </section>
+        </div>
+        <div class="modal-container-editarTutor" style="display: none;">
+            <section class="container-Tutor">
+                <section class="card-Tutor">
+                    <div class="logo-Tutor">
+                        <img src="resources/assets/imagens/logo.png" alt="">
+                    </div>
+                    <form class="form-Tutor">
+
+                        <div class="form-container-Tutor">
+
+                            <div class="left-container-Tutor">
+
+                                <div class="field-Tutor">
+                                    <label>Nome do Tutor</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Tutor">
+                                    <label>CPF</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Tutor">
+                                    <label for="sexo">Sexo</label>
+                                    <select id="sexo">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="right-container-Tutor">
+
+                                <div class="field-Tutor">
+                                    <label for="telefone">Telefone</label>
+                                    <input type="text">
+                                </div>
+
+                                <div class="field-Tutor">
+                                    <label>Endereço</label>
+                                    <textarea id="adress" rows="7"></textarea>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="actions-Tutor">
+                            <button onclick="fecharModal()" type="button" class="btn-Tutor cancel-Tutor">Cancelar</button>
+                            <button type="submit" class="btn-Tutor save-Tutor">Cadastrar</button>
+                        </div>
+                    </form>
+
+                </section>
+            </section>
+        </div>
+
+    </main>
+    <script src="resources/javascript/menu.js"></script>
+    <script src="./resources/javascript/autentication.js"></script>
+    <script src="resources/javascript/telasmodal.js"></script>
+</body>
+
+</html>
