@@ -10,15 +10,3 @@ const modais = {
     tutor: document.querySelector('.modal-container-cadastrarTutor'),
     tutorEdit: document.querySelector('.modal-container-editarTutor')
 };
-
-function abrirModal(tipo) {
-    if (modais[tipo]) {
-        modais[tipo].style.display = 'flex';
-    }
-}
-
-function fecharModal() {
-    Object.values(modais).forEach(modal => {
-        modal.style.display = 'none';
-    });
-}

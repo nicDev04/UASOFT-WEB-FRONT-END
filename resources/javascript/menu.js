@@ -1,4 +1,3 @@
-// Função para trocar de tela
 function trocarTela(nomeTela) {
     const menuLateral = document.querySelector('.menu-lateral');
     const headerMenu = document.querySelector('.header-menu');
@@ -20,6 +19,13 @@ function trocarTela(nomeTela) {
         if (headerMenu) headerMenu.style.display = "none";
     }
 
+    if (menuLateral) {
+        menuLateral.classList.remove('active');
+        if (window.innerWidth <= 768) {
+            menuLateral.style.display = "none";
+        }
+    }
+
     document.querySelectorAll('.navegacao button').forEach(botao => {
         botao.classList.remove('active');
         const acao = botao.getAttribute('onclick');
@@ -27,16 +33,13 @@ function trocarTela(nomeTela) {
             botao.classList.add('active');
         }
     });
-
-    if (window.innerWidth <= 768 && menuLateral) {
-        menuLateral.classList.remove('active');
-    }
 }
 
 document.querySelector('.open-menu-button').addEventListener('click', () => {
     const menu = document.querySelector('.menu-lateral');
     menu.classList.add('active');
 });
+
 
 document.querySelector('.close-menu-button').addEventListener('click', () => {
     const menu = document.querySelector('.menu-lateral');

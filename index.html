@@ -73,7 +73,7 @@
                 <ul>
 
                     <li>
-                        <button onclick="logoutTeste()">
+                        <button onclick="logout()">
                             Sair
                         </button>
 
@@ -95,15 +95,15 @@
                         <form class="form-log">
                             <div class="input-group">
                                 <label class="label-log">Nome de Usuário</label>
-                                <input type="text" id="usuario" placeholder="Usuário" class="input-log">
+                                <input type="text" id="loginform-usuario" placeholder="Usuário" class="input-log">
                             </div>
 
                             <div class="input-group">
                                 <label class="label-log">Senha</label>
-                                <input type="password" id="senha" placeholder="Sua senha" class="input-log">
+                                <input type="password" id="loginform-senha" placeholder="Sua senha" class="input-log">
                             </div>
 
-                            <button class="btn-log" onclick="loginTeste(event)">entrar</button>
+                            <button type="button" class="btn-log" onclick="login(event)">entrar</button>
                         </form>
                     </section>
 
@@ -116,27 +116,22 @@
                         <h1>Vendas</h1>
 
                         <div class="table-container-allTable">
-                            <table class="table-allTable">
+                            <table id="tabela-vendas" class="table-allTable">
                                 <thead>
                                     <tr>
                                         <th>Nome do Tutor</th>
                                         <th>Produto</th>
                                         <th>Quantidade</th>
                                         <th>Valor</th>
+                                        <th>Data</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>João</td>
-                                        <td>123.456.789-00</td>
-                                        <td>(11) 99999-9999</td>
-                                        <td>Ativo</td>
-                                    </tr>
                                 </tbody>
                             </table>
                         </div>
 
-                        <button onclick="abrirModal('venda')" class="btn-add-allTable">
+                        <button onclick="abrirModalNovaVenda()" class="btn-add-allTable">
                             <span class="span-allTable">+</span>
                             Adicionar
                         </button>
@@ -150,31 +145,23 @@
                         <h1>Consultas</h1>
 
                         <div class="table-container-allTable">
-                            <table class="table-allTable">
+                            <table id="tabela-consultas" class="table-allTable">
                                 <thead>
                                     <tr>
                                         <th>Nome do Tutor</th>
                                         <th>Nome do Pet</th>
                                         <th>Veterinário</th>
                                         <th>Valor da Consulta</th>
-                                        <th>Valor da Medicamentos</th>
+                                        <th>Valor de Medicamentos</th>
                                         <th>Observações</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>João</td>
-                                        <td>123.456.789-00</td>
-                                        <td>(11) 99999-9999</td>
-                                        <td>Ativo</td>
-                                        <td>Ativo</td>
-                                        <td>Ativo</td>
-                                    </tr>
                                 </tbody>
                             </table>
                         </div>
 
-                        <button onclick="abrirModal('consulta')" class="btn-add-allTable">
+                        <button onclick="abrirModalNovaConsulta()" class="btn-add-allTable">
                             <span class="span-allTable">+</span>
                             Adicionar
                         </button>
@@ -188,29 +175,24 @@
                         <h1>Clientes</h1>
 
                         <div class="table-container-allTable">
-                            <table class="table-allTable">
+                            <table id="tabela-clientes" class="table-allTable">
                                 <thead>
                                     <tr>
+                                        <th>ID</th>
                                         <th>Nome do Tutor</th>
                                         <th>CPF</th>
                                         <th>Sexo</th>
                                         <th>Valor da consulta</th>
                                         <th>Endereço</th>
+                                        <th></th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>João</td>
-                                        <td>123.456.789-00</td>
-                                        <td>(11) 99999-9999</td>
-                                        <td>Ativo</td>
-                                        <td>Ativo</td>
-                                    </tr>
                                 </tbody>
                             </table>
                         </div>
 
-                        <button onclick="abrirModal('tutor')" class="btn-add-allTable">
+                        <button onclick="abrirModalNovoCliente()" class="btn-add-allTable">
                             <span class="span-allTable">+</span>
                             Adicionar
                         </button>
@@ -224,31 +206,25 @@
                         <h1>Pets</h1>
 
                         <div class="table-container-allTable">
-                            <table class="table-allTable">
+                            <table id="tabela-pets" class="table-allTable">
                                 <thead>
                                     <tr>
+                                        <th>ID</th>
                                         <th>Nome do Pet</th>
                                         <th>Nome do Tutor</th>
                                         <th>Sexo</th>
                                         <th>Espécie</th>
                                         <th>Raça</th>
                                         <th>Data de Nascimento</th>
+                                        <th></th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>João</td>
-                                        <td>123.456.789-00</td>
-                                        <td>(11) 99999-9999</td>
-                                        <td>Ativo</td>
-                                        <td>Ativo</td>
-                                        <td>Ativo</td>
-                                    </tr>
                                 </tbody>
                             </table>
                         </div>
 
-                        <button onclick="abrirModal('pet')" class="btn-add-allTable">
+                        <button onclick="abrirModalNovoPet()" class="btn-add-allTable">
                             <span class="span-allTable">+</span>
                             Adicionar
                         </button>
@@ -262,7 +238,7 @@
                         <h1>Produtos</h1>
 
                         <div class="table-container-allTable">
-                            <table class="table-allTable">
+                            <table id="tabela-produtos" class="table-allTable">
                                 <thead>
                                     <tr>
                                         <th>Nome do Produto</th>
@@ -271,22 +247,15 @@
                                         <th>Valor</th>
                                         <th>Grupo</th>
                                         <th>Descrição</th>
+                                        <th></th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>João</td>
-                                        <td>123.456.789-00</td>
-                                        <td>(11) 99999-9999</td>
-                                        <td>Ativo</td>
-                                        <td>Ativo</td>
-                                        <td>Ativo</td>
-                                    </tr>
                                 </tbody>
                             </table>
                         </div>
 
-                        <button onclick="abrirModal('produto')" class="btn-add-allTable">
+                        <button onclick="abrirModalNovoProduto()" class="btn-add-allTable">
                             <span class="span-allTable">+</span>
                             Adicionar
                         </button>
@@ -300,9 +269,10 @@
                         <h1>Funcionário</h1>
 
                         <div class="table-container-allTable">
-                            <table class="table-allTable">
+                            <table id="tabela-funcionarios" class="table-allTable">
                                 <thead>
                                     <tr>
+                                        <th>Id</th>
                                         <th>Nome do Funcionario</th>
                                         <th>CPF</th>
                                         <th>Sexo</th>
@@ -310,23 +280,15 @@
                                         <th>Endereço</th>
                                         <th>Cargo</th>
                                         <th>Login</th>
+                                        <th></th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>João</td>
-                                        <td>123.456.789-00</td>
-                                        <td>(11) 99999-9999</td>
-                                        <td>Ativo</td>
-                                        <td>Ativo</td>
-                                        <td>Ativo</td>
-                                        <td>Ativo</td>
-                                    </tr>
                                 </tbody>
                             </table>
                         </div>
 
-                        <button onclick="abrirModal('func')" class="btn-add-allTable">
+                        <button onclick="abrirModalNovoFuncionario()" class="btn-add-allTable">
                             <span class="span-allTable">+</span>
                             Adicionar
                         </button>
@@ -346,14 +308,14 @@
                                 <div class="left-container">
                                     <div class="field">
                                         <label for="tutor">Nome do Tutor</label>
-                                        <select id="tutor">
+                                        <select id="tutor-venda-cadastro">
                                             <option value="">nome tutor</option>
                                         </select>
                                     </div>
 
                                     <div class="field">
                                         <label for="produto">Produto</label>
-                                        <select id="produto">
+                                        <select id="produto-venda-cadastro" onchange="calcularTotalVenda()">
                                             <option value="">Produto</option>
                                         </select>
                                     </div>
@@ -363,22 +325,21 @@
 
                                     <div class="field">
                                         <label for="quantidade">Quantidade</label>
-                                        <input type="number" id="quantidade" placeholder="Quantidade de produto">
+                                        <input type="number" id="quantidade-venda-cadastro" placeholder="Quantidade de produto" oninput="calcularTotalVenda()">
                                     </div>
 
                                     <div class="field">
                                         <label for="valor">Valor</label>
-                                        <input type="text" id="valor" placeholder="Valor">
+                                        <input type="text" id="valor-venda-cadastro" placeholder="Valor" readonly>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="actions">
-                                <button onclick="fecharModal()" type="button" class="btn-CE cancel">Cancelar</button>
-                                <button type="submit" class="btn-CE save">Cadastrar</button>
+                                <button onclick="fecharModalNovaVenda()" type="button" class="btn-CE cancel">Cancelar</button>
+                                <button onclick="cadastrarVenda()" type="button" class="btn-CE save">Cadastrar</button>
                             </div>
                         </form>
-
                     </section>
                 </section>
         </div>
@@ -397,20 +358,22 @@
 
                                 <div class="field-Pet">
                                     <label for="nomePet">Nome do Pet</label>
-                                    <input type="text">
+                                    <input id="nome-pet-cadastro" type="text">
                                 </div>
 
                                 <div class="field-Pet">
                                     <label for="tutor">Nome do Tutor</label>
-                                    <select id="tutor">
+                                    <select id="tutor-pet-cadastro">
                                         <option value=""></option>
                                     </select>
                                 </div>
 
                                 <div class="field-Pet">
                                     <label for="sexo">Sexo</label>
-                                    <select id="sexo">
-                                        <option value=""></option>
+                                    <select id="sexo-pet-cadastro">
+                                        <option value="">Selecione o sexo:</option>
+                                        <option value="macho">macho</option>
+                                        <option value="fêmea">fêmea</option>
                                     </select>
                                 </div>
                             </div>
@@ -419,28 +382,28 @@
 
                                 <div class="field-Pet">
                                     <label for="especie">Espécie</label>
-                                    <select id="especie">
+                                    <select id="especie-pet-cadastro" onchange="carregarRacasPorEspecie()">
                                         <option value=""></option>
                                     </select>
                                 </div>
 
                                 <div class="field-Pet">
                                     <label for="raca">Raça</label>
-                                    <select id="raca">
-                                        <option value=""></option>
+                                    <select id="raca-pet-cadastro">
+                                        <option value="">Selecione a espécie primeiro</option>
                                     </select>
                                 </div>
 
                                 <div class="field-Pet">
                                     <label for="dataNasc">Data de Nascimento</label>
-                                    <input type="text" id="dataNssc">
+                                    <input type="text" id="dataNasc-pet-cadastro">
                                 </div>
                             </div>
                         </div>
 
                         <div class="actions-Pet">
-                            <button onclick="fecharModal()" type="button" class="btn-Pet cancel-Pet">Cancelar</button>
-                            <button type="submit" class="btn-Pet save-Pet">Cadastrar</button>
+                            <button onclick="fecharModalNovoPet()" type="button" class="btn-Pet cancel-Pet">Cancelar</button>
+                            <button onclick="salvarPet()" type="button" class="btn-Pet save-Pet">Cadastrar</button>
                         </div>
                     </form>
 
@@ -462,20 +425,22 @@
 
                                 <div class="field-Pet">
                                     <label for="nomePet">Nome do Pet</label>
-                                    <input type="text">
+                                    <input id="nome-pet-editar" type="text">
                                 </div>
 
                                 <div class="field-Pet">
                                     <label for="tutor">Nome do Tutor</label>
-                                    <select id="tutor">
+                                    <select id="tutor-pet-editar">
                                         <option value=""></option>
                                     </select>
                                 </div>
 
                                 <div class="field-Pet">
                                     <label for="sexo">Sexo</label>
-                                    <select id="sexo">
-                                        <option value=""></option>
+                                    <select id="sexo-pet-editar">
+                                        <option value="">Selecione o sexo:</option>
+                                        <option value="macho">macho</option>
+                                        <option value="fêmea">fêmea</option>
                                     </select>
                                 </div>
                             </div>
@@ -484,28 +449,28 @@
 
                                 <div class="field-Pet">
                                     <label for="especie">Espécie</label>
-                                    <select id="especie">
+                                    <select id="especie-pet-editar" onchange="carregarRacasPorEspecieEditar()">
                                         <option value=""></option>
                                     </select>
                                 </div>
 
                                 <div class="field-Pet">
                                     <label for="raca">Raça</label>
-                                    <select id="raca">
+                                    <select id="raca-pet-editar">
                                         <option value=""></option>
                                     </select>
                                 </div>
 
                                 <div class="field-Pet">
                                     <label for="dataNasc">Data de Nascimento</label>
-                                    <input type="text" id="dataNssc">
+                                    <input type="text" id="dataNasc-pet-editar">
                                 </div>
                             </div>
                         </div>
 
                         <div class="actions-Pet">
-                            <button onclick="fecharModal()" type="button" class="btn-Pet cancel-Pet">Cancelar</button>
-                            <button type="submit" class="btn-Pet save-Pet">Salvar</button>
+                            <button onclick="fecharModalEditarPet()" type="button" class="btn-Pet cancel-Pet">Cancelar</button>
+                            <button onclick="editarPet()" type="button" class="btn-Pet save-Pet">Salvar</button>
                         </div>
                     </form>
 
@@ -513,7 +478,7 @@
             </section>
         </div>
 
-        <div class="modal-container-cadastarF" style="display: none;">
+        <div class="modal-container-cadastrarF" style="display: none;">
             <section class="container-Func">
                 <section class="card-Func">
                     <div class="logo-Func">
@@ -526,25 +491,27 @@
                             <div class="left-container-Func">
 
                                 <div class="field-Func">
-                                    <label for="nomePet">Nome do Funcionário</label>
-                                    <input type="text">
+                                    <label for="nome-Func">Nome do Funcionário</label>
+                                    <input id="nome-funcionario-cadastro" type="text">
                                 </div>
 
                                 <div class="field-Func">
                                     <label>CPF</label>
-                                    <input type="text">
+                                    <input id="cpf-funcionario-cadastro" type="text">
                                 </div>
 
                                 <div class="field-Func">
                                     <label for="sexo">Sexo</label>
-                                    <select id="sexo">
-                                        <option value=""></option>
+                                    <select id="sexo-funcionario-cadastro">
+                                        <option value="">Selecione o sexo:</option>
+                                        <option value="Masculino">Masculino</option>
+                                        <option value="Feminino">Feminino</option>
                                     </select>
                                 </div>
 
                                 <div class="field-Func">
                                     <label>Telefone</label>
-                                    <input type="text">
+                                    <input id="telefone-funcionario-cadastro" type="text">
                                 </div>
 
                             </div>
@@ -553,32 +520,34 @@
 
                                 <div class="field-Func">
                                     <label>Endereço</label>
-                                    <input type="text">
+                                    <input id="endereco-funcionario-cadastro" type="text">
                                 </div>
 
                                 <div class="field-Func">
                                     <label for="cargo">Cargo</label>
-                                    <select id="cargo">
-                                        <option value=""></option>
+                                    <select id="cargo-funcionario-cadastro">
+                                        <option value="">Selecione um cargo:</option>
+                                        <option value="Gerente">Gerente</option>
+                                        <option value="Atendente">Atendente</option>
+                                        <option value="Veterinário">Veterinário</option>
                                     </select>
                                 </div>
 
                                 <div class="field-Func">
                                     <label>Login</label>
-                                    <input type="text">
+                                    <input id="login-funcionario-cadastro" type="text">
                                 </div>
 
                                 <div class="field-Func">
                                     <label>Senha</label>
-                                    <input type="text">
+                                    <input id="senha-funcionario-cadastro" type="text">
                                 </div>
-
                             </div>
                         </div>
 
                         <div class="actions-Func">
-                            <button onclick="fecharModal()" type="button" class="btn-Func cancel-Func">Cancelar</button>
-                            <button type="submit" class="btn-Func save-Func">Cadastrar</button>
+                            <button onclick="fecharModalNovoFuncionario()" type="button" class="btn-Func cancel-Func">Cancelar</button>
+                            <button onclick="salvarFuncionario()" type="button" class="btn-Func save-Func">Cadastrar</button>
                         </div>
                     </form>
 
@@ -600,24 +569,26 @@
 
                                 <div class="field-Func">
                                     <label for="nomePet">Nome do Funcionário</label>
-                                    <input type="text">
+                                    <input id="nome-funcionario-editar" type="text">
                                 </div>
 
                                 <div class="field-Func">
                                     <label>CPF</label>
-                                    <input type="text">
+                                    <input id="cpf-funcionario-editar" type="text">
                                 </div>
 
                                 <div class="field-Func">
                                     <label for="sexo">Sexo</label>
-                                    <select id="sexo">
-                                        <option value=""></option>
+                                    <select id="sexo-funcionario-editar">
+                                        <option value="">Selecione o sexo:</option>
+                                        <option value="Masculino">Masculino</option>
+                                        <option value="Feminino">Feminino</option>
                                     </select>
                                 </div>
 
                                 <div class="field-Func">
                                     <label>Telefone</label>
-                                    <input type="text">
+                                    <input id="telefone-funcionario-editar" type="text">
                                 </div>
 
                             </div>
@@ -626,32 +597,34 @@
 
                                 <div class="field-Func">
                                     <label>Endereço</label>
-                                    <input type="text">
+                                    <input id="endereco-funcionario-editar" type="text">
                                 </div>
 
                                 <div class="field-Func">
                                     <label for="cargo">Cargo</label>
-                                    <select id="cargo">
-                                        <option value=""></option>
+                                    <select id="cargo-funcionario-editar">
+                                        <option value="">Selecione um cargo:</option>
+                                        <option value="Gerente">Gerente</option>
+                                        <option value="Atendente">Atendente</option>
+                                        <option value="Veterinário">Veterinário</option>
                                     </select>
                                 </div>
 
                                 <div class="field-Func">
                                     <label>Login</label>
-                                    <input type="text">
+                                    <input id="login-funcionario-editar" type="text">
                                 </div>
 
                                 <div class="field-Func">
                                     <label>Senha</label>
-                                    <input type="text">
+                                    <input id="senha-funcionario-editar" type="text">
                                 </div>
-
                             </div>
                         </div>
 
                         <div class="actions-Func">
-                            <button onclick="fecharModal()" type="button" class="btn-Func cancel-Func">Cancelar</button>
-                            <button type="submit" class="btn-Func save-Func">Salvar</button>
+                            <button onclick="fecharModalEditarFuncionario()" type="button" class="btn-Func cancel-Func">Cancelar</button>
+                            <button onclick="editarFuncionario()" type="button" class="btn-Func save-Func">Salvar</button>
                         </div>
                     </form>
 
@@ -673,21 +646,21 @@
 
                                 <div class="field-Consul">
                                     <label for="tutor">Nome do Tutor</label>
-                                    <select id="tutor">
+                                    <select id="tutor-consulta-cadastro" onchange="carregarPetsPorTutor()">
                                         <option value=""></option>
                                     </select>
                                 </div>
 
                                 <div class="field-Consul">
                                     <label for="pet">Nome do Pet</label>
-                                    <select id="pet">
+                                    <select id="pet-consulta-cadastro">
                                         <option value=""></option>
                                     </select>
                                 </div>
 
                                 <div class="field-Consul">
                                     <label for="vet">Veterinario</label>
-                                    <select id="vet">
+                                    <select id="veterinario-consulta-cadastro">
                                         <option value=""></option>
                                     </select>
                                 </div>
@@ -698,27 +671,24 @@
 
                                 <div class="field-Consul">
                                     <label>Valor da Consulta</label>
-                                    <input type="text">
+                                    <input id="valor-consulta-cadastro" type="text">
                                 </div>
 
                                 <div class="field-Consul">
                                     <label>Valor do Medicamento</label>
-                                    <input type="text">
+                                    <input id="valor-medicamento-cadastro" type="text">
                                 </div>
 
                                 <div class="field-Consul">
                                     <label>Descrição</label>
-                                    <textarea id="desc" rows="8"></textarea>
+                                    <textarea id="descricao-consulta-cadastro" rows="4"></textarea>
                                 </div>
-
-
-
                             </div>
                         </div>
 
                         <div class="actions-Consul">
-                            <button onclick="fecharModal()" type="button" class="btn-Consul cancel-Consul">Cancelar</button>
-                            <button type="submit" class="btn-Consul save-Consul">Cadastrar</button>
+                            <button onclick="fecharModalNovaConsulta()"" type="button" class="btn-Consul cancel-Consul">Cancelar</button>
+                            <button onclick="cadastrarConsulta()" type="button" class="btn-Consul save-Consul">Cadastrar</button>
                         </div>
                     </form>
 
@@ -740,20 +710,18 @@
 
                                 <div class="field-Prod">
                                     <label>Nome do Produto</label>
-                                    <input type="text">
+                                    <input id="nome-produto-cadastro" type="text" placeholder="digite o nome do produto">  
                                 </div>
 
                                 <div class="field-Prod">
                                     <label for="venda">Unidade de Venda</label>
-                                    <select id="venda-unidade">
-                                        <option value=""></option>
-                                    </select>
+                                    <input id="unidade-produto-cadastro" type="number" placeholder="quantidade">
                                 </div>
 
                                 <div class="field-Prod">
                                     <label for="marca">Marca</label>
-                                    <select id="marca-venda">
-                                        <option value=""></option>
+                                    <select id="marca-produto-cadastro">
+                                        <option value="">Selecione uma marca:</option>
                                     </select>
                                 </div>
 
@@ -763,29 +731,27 @@
 
                                 <div class="field-Prod">
                                     <label for="valor">Valor</label>
-                                    <select id="valor">
-                                        <option value=""></option>
-                                    </select>
+                                    <input type="number" id="valor-produto-cadastro" placeholder="R$">
                                 </div>
 
                                 <div class="field-Prod">
                                     <label>Grupo</label>
-                                    <select id="grupo-venda">
-                                        <option value=""></option>
+                                    <select id="grupo-produto-cadastro">
+                                        <option value="">Selecione um grupo:</option>
                                     </select>
                                 </div>
 
                                 <div class="field-Prod">
                                     <label>Descrição</label>
-                                    <textarea id="desc" rows="6"></textarea>
+                                    <textarea id="descricao-produto-cadastro" rows="6" placeholder="digite a descrição do produto"></textarea>
                                 </div>
 
                             </div>
                         </div>
 
                         <div class="actions-Prod">
-                            <button onclick="fecharModal()" type="button" class="btn-Prod cancel-Prod">Cancelar</button>
-                            <button type="submit" class="btn-Prod save-Prod">Cadastrar</button>
+                            <button onclick="fecharModalNovoProduto()" type="button" class="btn-Prod cancel-Prod">Cancelar</button>
+                            <button onclick="cadastrarProduto()" type="button" class="btn-Prod save-Prod">Cadastrar</button>
                         </div>
                     </form>
 
@@ -807,19 +773,17 @@
 
                                 <div class="field-Prod">
                                     <label>Nome do Produto</label>
-                                    <input type="text">
+                                    <input id="nome-produto-editar" type="text" placeholder="digite o nome do produto">  
                                 </div>
 
                                 <div class="field-Prod">
                                     <label for="venda">Unidade de Venda</label>
-                                    <select id="venda-unidade">
-                                        <option value=""></option>
-                                    </select>
+                                    <input id="unidade-produto-editar" type="number" placeholder="quantidade">
                                 </div>
 
                                 <div class="field-Prod">
                                     <label for="marca">Marca</label>
-                                    <select id="marca-venda">
+                                    <select id="marca-produto-editar">
                                         <option value=""></option>
                                     </select>
                                 </div>
@@ -830,32 +794,29 @@
 
                                 <div class="field-Prod">
                                     <label for="valor">Valor</label>
-                                    <select id="valor">
-                                        <option value=""></option>
-                                    </select>
+                                    <input type="number" id="valor-produto-editar" placeholder="R$">
                                 </div>
 
                                 <div class="field-Prod">
                                     <label>Grupo</label>
-                                    <select id="grupo-venda">
+                                    <select id="grupo-produto-editar">
                                         <option value=""></option>
                                     </select>
                                 </div>
 
                                 <div class="field-Prod">
                                     <label>Descrição</label>
-                                    <textarea id="desc" rows="6"></textarea>
+                                    <textarea id="descricao-produto-editar" rows="6"></textarea>
                                 </div>
 
                             </div>
                         </div>
 
                         <div class="actions-Prod">
-                            <button onclick="fecharModal()" type="button" class="btn-Prod cancel-Prod">Cancelar</button>
-                            <button type="submit" class="btn-Prod save-Prod">Salvar</button>
+                            <button onclick="fecharModalEditarProduto()" type="button" class="btn-Prod cancel-Prod">Cancelar</button>
+                            <button onclick="editarProduto()" type="button" class="btn-Prod save-Prod">Salvar</button>
                         </div>
                     </form>
-
                 </section>
             </section>
         </div>
@@ -874,18 +835,20 @@
 
                                 <div class="field-Tutor">
                                     <label>Nome do Tutor</label>
-                                    <input type="text">
+                                    <input id="nome-tutor-cadastro" type="text">
                                 </div>
 
                                 <div class="field-Tutor">
                                     <label>CPF</label>
-                                    <input type="text">
+                                    <input id="cpf-tutor-cadastro" type="text">
                                 </div>
 
                                 <div class="field-Tutor">
                                     <label for="sexo">Sexo</label>
-                                    <select id="sexo">
-                                        <option value=""></option>
+                                    <select id="sexo-tutor-cadastro">
+                                        <option value="">Selecione o sexo:</option>
+                                        <option value="masculino">masculino</option>
+                                        <option value="feminino">feminino</option>
                                     </select>
                                 </div>
 
@@ -895,20 +858,20 @@
 
                                 <div class="field-Tutor">
                                     <label for="telefone">Telefone</label>
-                                    <input type="text">
+                                    <input id="telefone-tutor-cadastro" type="text">
                                 </div>
 
                                 <div class="field-Tutor">
                                     <label>Endereço</label>
-                                    <textarea id="adress" rows="7"></textarea>
+                                    <textarea id="endereco-tutor-cadastro" rows="7"></textarea>
                                 </div>
 
                             </div>
                         </div>
 
                         <div class="actions-Tutor">
-                            <button onclick="fecharModal()" type="button" class="btn-Tutor cancel-Tutor">Cancelar</button>
-                            <button type="submit" class="btn-Tutor save-Tutor">Cadastrar</button>
+                            <button onclick="fecharModalNovoCliente()" type="button" class="btn-Tutor cancel-Tutor">Cancelar</button>
+                            <button onclick="cadastrarTutor()" type="button" class="btn-Tutor save-Tutor">Cadastrar</button>
                         </div>
                     </form>
 
@@ -929,18 +892,20 @@
 
                                 <div class="field-Tutor">
                                     <label>Nome do Tutor</label>
-                                    <input type="text">
+                                    <input id="nome-tutor-editar" type="text">
                                 </div>
 
                                 <div class="field-Tutor">
                                     <label>CPF</label>
-                                    <input type="text">
+                                    <input id="cpf-tutor-editar" type="text">
                                 </div>
 
                                 <div class="field-Tutor">
                                     <label for="sexo">Sexo</label>
-                                    <select id="sexo">
-                                        <option value=""></option>
+                                    <select id="sexo-tutor-editar">
+                                        <option value="">Selecione o sexo:</option>
+                                        <option value="masculino">masculino</option>
+                                        <option value="feminino">feminino</option>
                                     </select>
                                 </div>
 
@@ -950,20 +915,20 @@
 
                                 <div class="field-Tutor">
                                     <label for="telefone">Telefone</label>
-                                    <input type="text">
+                                    <input id="telefone-tutor-editar" type="text">
                                 </div>
 
                                 <div class="field-Tutor">
                                     <label>Endereço</label>
-                                    <textarea id="adress" rows="7"></textarea>
+                                    <textarea id="endereco-tutor-editar" rows="7"></textarea>
                                 </div>
 
                             </div>
                         </div>
 
                         <div class="actions-Tutor">
-                            <button onclick="fecharModal()" type="button" class="btn-Tutor cancel-Tutor">Cancelar</button>
-                            <button type="submit" class="btn-Tutor save-Tutor">Cadastrar</button>
+                            <button onclick="fecharModalEditarCliente()" type="button" class="btn-Tutor cancel-Tutor">Cancelar</button>
+                            <button onclick="editarDadosTutor()" type="button" class="btn-Tutor save-Tutor">Cadastrar</button>
                         </div>
                     </form>
 
@@ -973,8 +938,29 @@
 
     </main>
     <script src="resources/javascript/menu.js"></script>
-    <script src="./resources/javascript/autentication.js"></script>
-    <script src="resources/javascript/telasmodal.js"></script>
+    <script src="resources/javascript/modal/modalProduto.js"></script>
+
+    <script src="resources/javascript/backend/produto.js"></script>
+    <script src="resources/javascript/backend/grupo.js"></script>
+    <script src="resources/javascript/backend/marca.js"></script>
+    
+    <script src="resources/javascript/backend/cliente.js"></script>
+    <script src="resources/javascript/modal/modalCliente.js"></script>
+
+    <script src="resources/javascript/backend/funcionario.js"></script>
+    <script src="resources/javascript/modal/modalFuncionario.js"></script>
+
+    <script src="resources/javascript/backend/consulta.js"></script>
+    <script src="resources/javascript/modal/modalConsulta.js"></script>
+
+    <script src="resources/javascript/backend/venda.js"></script>
+    <script src="resources/javascript/modal/modalVenda.js"></script>
+
+    <script src="resources/javascript/backend/Pet.js"></script>
+    <script src="resources/javascript/backend/petInfos.js"></script>
+    <script src="resources/javascript/modal/modalPet.js"></script>
+
+    <script src="resources/javascript/backend/autenticacao.js"></script>
 </body>
 
 </html>
